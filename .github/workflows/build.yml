@@ -1,0 +1,41 @@
+name: Build Windows  
+  
+on:  
+  push:  
+    branches:  
+      - main  
+  pull_request:  
+    branches:  
+      - main  
+  workflow_dispatch:  
+  
+jobs:  
+  build-windows:  
+    runs-on: windows-2019  
+  
+    steps:  
+      - name: Checkout code  
+        uses: actions/checkout@v4  
+        with:  
+          fetch-depth: 5  
+  
+      - name: Init submodules  
+        run: git submodule update --init --recursive --depth 1  
+  
+      - name: Configure with CMake  
+        run: cmake -Bbuild -A x64 -DCMAKE_BUILD_TYPE=Release -DBESPOKE_PORTABLE=True  
+  
+      - name: Build with CMake  
+        run: cmake --build build --config Release --target BespokeSynth  
+  
+      - name: Copy build output  
+        run: Copy-Item -Path build/Source/BespokeSynth_artefacts/Release -Destination windows_artefact -Recurse  
+  
+      - name: Compress build output  
+        run: Compress-Archive -Path windows_artefact/* -DestinationPath BespokeSynth-Windows.zip  
+  
+      - name: Upload artifact  
+        uses: actions/upload-artifact@v4  
+        with:  
+          name: BespokeSynth-Windows  
+          path: BespokeSynth-Windows.zip
