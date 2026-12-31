@@ -64,6 +64,9 @@ class module:
    def get_type(this, ):
       pass
 
+   def get_ui_control_values(this, ):
+      pass
+
    def get_path(this, ):
       pass
 

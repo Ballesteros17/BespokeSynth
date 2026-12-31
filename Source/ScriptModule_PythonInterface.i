@@ -350,6 +350,11 @@ PYBIND11_EMBEDDED_MODULE(bespoke, m) {
       }
       return paths;
    });
+   m.def("get_layout_json", []()
+   {
+      return TheSynth->GetLayout().getRawString(true);
+   });
+   ///returns the current layout as JSON, including module types, positions, and module-specific layout data
    m.def("get_controls", [](std::string path, bool include_hidden)
    {
       return GetControlPaths(TheSynth->FindModule(std::move(path)), include_hidden, !K(relative));
@@ -1296,6 +1301,20 @@ PYBIND11_EMBEDDED_MODULE(module, m)
       })
       ///returns the module's type, as it appears in the spawn menu
       ///example: module.get("filter").get_type()   # "biquad"
+      .def("get_ui_control_values", [](IDrawableModule& module)
+      {
+         std::vector<std::pair<std::string, float>> ret;
+         auto controls = module.GetUIControls();
+         for (auto* grid : module.GetUIGrids())
+            controls.push_back(grid);
+         for (auto* control : controls)
+         {
+            if (control != nullptr)
+               ret.emplace_back(control->Name(), control->GetValue());
+         }
+         return ret;
+      })
+      ///returns (name, current value) pairs for all controls, including hidden controls and child modules
       .def("get_path", [](IDrawableModule& module)
       {
          return module.Path();

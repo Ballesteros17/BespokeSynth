@@ -37,6 +37,8 @@ globals:
       example: bespoke.set_background_text('"' + '"\n"'.join(bespoke.get_controls("transport")) + '"', 14, 0, 50, 1, 1, 1)
    bespoke.random(seed, index)
    bespoke.get_modules()
+   bespoke.get_layout_json()
+      returns the current layout as JSON, including module types, positions, and module-specific layout data
    bespoke.get_controls(path, include_hidden)
       optional: include_hidden = False
       returns the full paths of a module's controls. hidden controls are left out unless include_hidden is True
@@ -337,6 +339,8 @@ import module
       m.get_type()
          returns the module's type, as it appears in the spawn menu
          example: module.get("filter").get_type()   # "biquad"
+      m.get_ui_control_values()
+         returns (name, current value) pairs for all controls, including hidden controls and child modules
       m.get_path()
       m.get_controls(include_hidden)
          optional: include_hidden = False

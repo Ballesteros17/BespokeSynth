@@ -54,6 +54,9 @@ def random(seed, index):
 def get_modules():
    pass
 
+def get_layout_json():
+   pass
+
 def get_controls(path, include_hidden = False):
    pass
 
