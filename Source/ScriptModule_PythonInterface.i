@@ -1227,6 +1227,24 @@ PYBIND11_EMBEDDED_MODULE(module, m)
          if (cableSource)
             cableSource->SetTarget(target);
       })
+      .def("add_target", [](IDrawableModule& module, std::string targetPath)  
+      {  
+         IClickable* target = TheSynth->FindModule(targetPath);  
+         if (target == nullptr)  
+            target = TheSynth->FindUIControl(targetPath);  
+         auto* cableSource = module.GetPatchCableSource();  
+         if (cableSource != nullptr && target != nullptr)  
+            cableSource->AddPatchCable(target);  
+      })  
+      .def("add_target", [](IDrawableModule& module, int cableSourceIndex, std::string targetPath)  
+      {  
+         IClickable* target = TheSynth->FindModule(targetPath);  
+         if (target == nullptr)  
+            target = TheSynth->FindUIControl(targetPath);  
+         auto* cableSource = module.GetPatchCableSource(cableSourceIndex);  
+         if (cableSource != nullptr && target != nullptr)  
+            cableSource->AddPatchCable(target);  
+      })
       .def("get_target", [](IDrawableModule& module)
       {
          auto* cable = module.GetPatchCableSource();
